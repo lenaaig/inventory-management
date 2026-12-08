@@ -6,6 +6,13 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
+    reports: 'Reports',
+    mainNavigation: 'Main navigation',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +119,14 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: 'Submitted Orders',
+    orderId: 'Order',
+    submittedDate: 'Submitted',
+    totalCost: 'Total Cost',
+    leadTime: 'Lead Time',
+    leadTimeDays: '{days} days',
+    expectedDelivery: 'Expected Delivery',
+    lineCost: 'Line Cost',
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -188,6 +203,37 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan supplier orders for forecasted demand within a budget',
+    budget: 'Budget',
+    budgetSlider: 'Restocking budget',
+    plannedSpend: 'Planned Spend',
+    remaining: 'Remaining',
+    maxBudget: 'Full coverage: {amount}',
+    recommendations: 'Recommended Items',
+    updating: 'Updating...',
+    empty: 'No items are affordable with this budget. Increase the budget to see recommendations.',
+    noGaps: 'No forecast gaps need restocking.',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderSuccess: 'Order {id} placed. Expected delivery: {date}.',
+    viewOrders: 'View in Orders',
+    loadFailed: 'Failed to load recommendations',
+    orderFailed: 'Failed to place order',
+    table: {
+      sku: 'SKU',
+      itemName: 'Item Name',
+      supplier: 'Supplier',
+      forecastGap: 'Forecast Gap',
+      quantity: 'Qty',
+      unitCost: 'Unit Cost',
+      lineCost: 'Line Cost',
+      leadTime: 'Lead Time (days)'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -206,7 +252,8 @@ export default {
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
-    adequate: 'Adequate'
+    adequate: 'Adequate',
+    submitted: 'Submitted'
   },
 
   // Trends

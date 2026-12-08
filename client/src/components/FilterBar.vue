@@ -101,29 +101,37 @@ export default {
 </script>
 
 <style scoped>
+/* Lives inside the sticky app toolbar (see App.vue), so no own background or stickiness */
 .filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 0;
-  position: sticky;
-  top: 70px;
-  z-index: 90;
+  flex: 1;
+  min-width: 0;
 }
 
 .filters-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 2rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .filters-grid {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-2) var(--space-4);
   flex: 1;
+  min-width: 0;
+}
+
+/* Narrow screens: one horizontally scrollable row instead of a tall wrapped toolbar */
+@media (max-width: 899px) {
+  .filters-container {
+    overflow-x: auto;
+  }
+
+  .filters-grid {
+    flex-wrap: nowrap;
+  }
 }
 
 .filter-group {
@@ -142,7 +150,7 @@ export default {
 .filter-select {
   padding: 0.4rem 0.75rem;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 0.813rem;
   color: #0f172a;
   background: white;

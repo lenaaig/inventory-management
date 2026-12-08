@@ -27,6 +27,52 @@
         </div>
       </div>
 
+      <div v-if="restockOrders.length > 0" class="card submitted-card">
+        <div class="card-header">
+          <h3 class="card-title">{{ t('orders.submittedOrders') }} ({{ restockOrders.length }})</h3>
+        </div>
+        <div class="submitted-list">
+          <div v-for="order in restockOrders" :key="order.id" class="submitted-order">
+            <div class="submitted-summary">
+              <div class="summary-field">
+                <span class="summary-label">{{ t('orders.orderId') }}</span>
+                <strong>{{ order.id }}</strong>
+              </div>
+              <div class="summary-field">
+                <span class="summary-label">{{ t('orders.submittedDate') }}</span>
+                <span>{{ formatDate(order.submitted_date) }}</span>
+              </div>
+              <div class="summary-field">
+                <span class="summary-label">{{ t('orders.table.status') }}</span>
+                <span class="badge info">{{ statusLabel(order.status) }}</span>
+              </div>
+              <div class="summary-field">
+                <span class="summary-label">{{ t('orders.totalCost') }}</span>
+                <strong>{{ currencySymbol }}{{ money(order.total_cost) }}</strong>
+              </div>
+              <div class="summary-field">
+                <span class="summary-label">{{ t('orders.leadTime') }}</span>
+                <span>{{ t('orders.leadTimeDays', { days: order.lead_time_days }) }}</span>
+              </div>
+              <div class="summary-field">
+                <span class="summary-label">{{ t('orders.expectedDelivery') }}</span>
+                <span>{{ formatDate(order.expected_delivery_date) }}</span>
+              </div>
+            </div>
+            <ul class="submitted-lines">
+              <li v-for="line in order.items" :key="`${order.id}-${line.item_sku}`" class="submitted-line">
+                <span class="item-name">{{ translateProductName(line.item_name) }}</span>
+                <span class="item-meta">
+                  {{ t('orders.quantity') }}: {{ line.quantity }} |
+                  {{ currencySymbol }}{{ money(line.line_cost) }} |
+                  {{ t('orders.leadTimeDays', { days: line.lead_time_days }) }}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">{{ t('orders.allOrders') }} ({{ orders.length }})</h3>
@@ -83,11 +129,12 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { formatMoney } from '../utils/money'
 
 export default {
   name: 'Orders',
   setup() {
-    const { t, currentCurrency, translateProductName, translateCustomerName } = useI18n()
+    const { t, currentCurrency, currentLocale: activeLocale, translateProductName, translateCustomerName } = useI18n()
 
     const currencySymbol = computed(() => {
       return currentCurrency.value === 'JPY' ? '¥' : '$'
@@ -124,6 +171,18 @@ export default {
       }
     }
 
+    // Restock orders are independent of the filter bar; a failure here
+    // must not affect the rest of the page, so it is swallowed (card stays hidden).
+    const restockOrders = ref([])
+    const loadRestockOrders = async () => {
+      try {
+        restockOrders.value = await api.getRestockOrders()
+      } catch (err) {
+        console.error('Failed to load submitted orders:', err)
+        restockOrders.value = []
+      }
+    }
+
     // Watch for filter changes and reload data
     watch([selectedPeriod, selectedLocation, selectedCategory, selectedStatus], () => {
       loadOrders()
@@ -143,6 +202,15 @@ export default {
       return statusMap[status] || 'info'
     }
 
+    const money = (amount) => formatMoney(amount, activeLocale.value, currentCurrency.value)
+
+    // t() returns the key itself when a translation is missing; fall back to the raw status then
+    const statusLabel = (status) => {
+      const key = `status.${String(status).toLowerCase()}`
+      const label = t(key)
+      return label === key ? status : label
+    }
+
     const formatDate = (dateString) => {
       const { currentLocale } = useI18n()
       const locale = currentLocale.value === 'ja' ? 'ja-JP' : 'en-US'
@@ -153,10 +221,14 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadRestockOrders()
+    })
 
     return {
       t,
+      restockOrders,
       loading,
       error,
       orders,
@@ -164,6 +236,8 @@ export default {
       getOrderStatusClass,
       formatDate,
       currencySymbol,
+      money,
+      statusLabel,
       translateProductName,
       translateCustomerName
     }
@@ -275,5 +349,54 @@ export default {
 .item-meta {
   font-size: 0.813rem;
   color: #64748b;
+}
+
+/* Submitted restock orders */
+.submitted-card {
+  margin-bottom: 1.5rem;
+}
+
+.submitted-order {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.submitted-order:last-child {
+  border-bottom: none;
+}
+
+.submitted-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.summary-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #0f172a;
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.submitted-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.submitted-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.375rem 0;
+  border-top: 1px solid #f1f5f9;
 }
 </style>

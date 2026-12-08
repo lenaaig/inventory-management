@@ -1,0 +1,59 @@
+/* Design tokens: 4px spacing base, slate/blue palette from the existing app. */
+:root {
+  /* spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  /* color roles */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-hover: #f1f5f9;
+  --color-text-strong: #0f172a;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-accent: #2563eb;
+  --color-accent-tint: #eff6ff;
+  --color-green: #16a34a;
+  --color-green-tint: #d1fae5;
+  --color-green-text: #065f46;
+  --color-yellow-tint: #fef3c7;
+  --color-yellow-text: #92400e;
+  --color-red: #dc2626;
+  --color-red-tint: #fee2e2;
+  --color-red-text: #991b1b;
+  --color-blue-tint: #dbeafe;
+  --color-blue-text: #1e40af;
+
+  /* layout */
+  --sidebar-width: 248px;
+  --sidebar-width-collapsed: 72px;
+  --toolbar-height: 56px;
+  --content-max: 1360px;
+  --z-toolbar: 100;
+  --z-drawer-backdrop: 190;
+  --z-sidebar: 200;
+  --z-modal: 1000;
+}

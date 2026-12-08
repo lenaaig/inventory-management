@@ -6,6 +6,13 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
+    reports: 'レポート',
+    mainNavigation: 'メインナビゲーション',
+    openMenu: 'ナビゲーションメニューを開く',
+    closeMenu: 'ナビゲーションメニューを閉じる',
+    collapseSidebar: 'サイドバーを折りたたむ',
+    expandSidebar: 'サイドバーを展開',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -112,6 +119,14 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '発注済み注文',
+    orderId: '注文',
+    submittedDate: '発注日',
+    totalCost: '合計コスト',
+    leadTime: 'リードタイム',
+    leadTimeDays: '{days}日',
+    expectedDelivery: '納品予定日',
+    lineCost: '明細金額',
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -188,6 +203,37 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '予算内で需要予測に基づく仕入先への発注を計画',
+    budget: '予算',
+    budgetSlider: '補充予算',
+    plannedSpend: '計画支出',
+    remaining: '残予算',
+    maxBudget: '全品目をカバー: {amount}',
+    recommendations: '推奨品目',
+    updating: '更新中...',
+    empty: 'この予算で購入可能な品目はありません。予算を増やすと推奨が表示されます。',
+    noGaps: '補充が必要な需要ギャップはありません。',
+    placeOrder: '発注する',
+    placing: '発注中...',
+    orderSuccess: '注文 {id} を発注しました。納品予定日: {date}',
+    viewOrders: '注文ページで確認',
+    loadFailed: '推奨の読み込みに失敗しました',
+    orderFailed: '発注に失敗しました',
+    table: {
+      sku: 'SKU',
+      itemName: '品目名',
+      supplier: '仕入先',
+      forecastGap: '予測ギャップ',
+      quantity: '数量',
+      unitCost: '単価',
+      lineCost: '明細金額',
+      leadTime: 'リードタイム（日）'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -206,7 +252,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '提出済み'
   },
 
   // Trends
